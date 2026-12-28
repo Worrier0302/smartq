@@ -93,6 +93,8 @@ header .wa{min-height:40px;padding:0 16px}
 .s-lab{font:700 15px "Archivo","Noto Sans TC",sans-serif;fill:var(--ink)}
 .s-lead{stroke:var(--coral);stroke-width:2;fill:none}
 .s-dot{fill:var(--coral)}
+.s-ring{fill:none;stroke:var(--coral);stroke-width:2;stroke-dasharray:6 5}
+.s-pill{fill:#fff;stroke:#d4d4d4;stroke-width:1.5}
 
 section{padding:76px 0}
 .intro{color:var(--soft);font-size:18px;margin-top:14px;max-width:42em}
@@ -312,16 +314,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
         <path class="s-plank" d="M0 376H600M0 404H600M90 348V376M250 348V376M420 348V376M170 376V404M340 376V404M510 376V404M60 404V430M230 404V430M400 404V430M560 404V430"/>
         <rect x="0" y="416" width="600" height="14" class="s-floor"/>
         <!-- labels -->
-        <circle class="s-dot" cx="300" cy="64" r="4"/><path class="s-lead" d="M300 64 L372 24"/>
-        <text class="s-lab" x="378" y="29"><tspan class="zh">WiFi 覆蓋全屋</tspan><tspan class="en">WiFi in every room</tspan></text>
-        <circle class="s-dot" cx="523" cy="84" r="4"/><path class="s-lead" d="M523 84 L446 118"/>
-        <text class="s-lab" x="400" y="124"><tspan class="zh">CCTV</tspan><tspan class="en">CCTV</tspan></text>
-        <circle class="s-dot" cx="422" cy="210" r="4"/>
-        <text class="s-lab" x="422" y="198" text-anchor="middle"><tspan class="zh">智能開關</tspan><tspan class="en">Smart switch</tspan></text>
-        <circle class="s-dot" cx="205" cy="326" r="4"/><path class="s-lead" d="M205 326 L205 392"/>
-        <text class="s-lab" x="130" y="412"><tspan class="zh">訂做電視櫃</tspan><tspan class="en">Custom TV cabinet</tspan></text>
-        <circle class="s-dot" cx="501" cy="342" r="4"/><path class="s-lead" d="M501 342 L501 392"/>
-        <text class="s-lab" x="440" y="412"><tspan class="zh">手機控制</tspan><tspan class="en">Phone control</tspan></text>
+        <ellipse class="s-ring" cx="300" cy="64" rx="52" ry="19"/>
+        <path class="s-lead" d="M340 52 L350 40"/>
+        <rect class="s-pill" x="347" y="12" width="170" height="28" rx="14"/><text class="s-lab" x="432" y="31" text-anchor="middle"><tspan class="zh">WiFi 覆蓋全屋</tspan><tspan class="en">WiFi in every room</tspan></text>
+        <rect class="s-ring" x="508" y="58" width="60" height="48" rx="12"/>
+        <path class="s-lead" d="M510 98 L466 124"/>
+        <rect class="s-pill" x="396" y="110" width="70" height="28" rx="14"/><text class="s-lab" x="431" y="129" text-anchor="middle"><tspan class="zh">CCTV</tspan><tspan class="en">CCTV</tspan></text>
+        <rect class="s-ring" x="392" y="202" width="60" height="76" rx="10"/>
+        <path class="s-lead" d="M422 190 L422 202"/>
+        <rect class="s-pill" x="360" y="162" width="124" height="28" rx="14"/><text class="s-lab" x="422" y="181" text-anchor="middle"><tspan class="zh">智能開關</tspan><tspan class="en">Smart switch</tspan></text>
+        <rect class="s-ring" x="32" y="284" width="346" height="72" rx="12"/>
+        <path class="s-lead" d="M205 356 L205 386"/>
+        <rect class="s-pill" x="123" y="386" width="164" height="28" rx="14"/><text class="s-lab" x="205" y="405" text-anchor="middle"><tspan class="zh">訂做電視櫃</tspan><tspan class="en">Custom TV cabinet</tspan></text>
+        <rect class="s-ring" x="462" y="222" width="78" height="128" rx="16"/>
+        <path class="s-lead" d="M501 350 L501 386"/>
+        <rect class="s-pill" x="436" y="386" width="130" height="28" rx="14"/><text class="s-lab" x="501" y="405" text-anchor="middle"><tspan class="zh">手機控制</tspan><tspan class="en">Phone control</tspan></text>
       </svg>
       <svg class="slide" viewBox="0 0 600 430" role="img" aria-label="A renovated room with a gypsum ceiling and LED pelmet, a custom wardrobe, an extension wall going up, fresh paint and a new wall socket">
         <rect class="s-wall" x="0" y="0" width="600" height="430" rx="14"/>
@@ -354,15 +361,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
         <path class="s-plank" d="M0 376H600M0 404H600M90 348V376M250 348V376M420 348V376M170 376V404M340 376V404M510 376V404M60 404V430M230 404V430M400 404V430M560 404V430"/>
         <rect x="0" y="416" width="600" height="14" class="s-floor"/>
         <!-- labels -->
-        <circle class="s-dot" cx="300" cy="47" r="4"/><path class="s-lead" d="M300 47 L300 84"/>
-        <text class="s-lab" x="300" y="104" text-anchor="middle"><tspan class="zh">天花板和 LED 燈槽</tspan><tspan class="en">Ceiling and LED pelmet</tspan></text>
-        <text class="s-lab" x="296" y="160" text-anchor="middle"><tspan class="zh">擴建</tspan><tspan class="en">Extensions</tspan></text>
-        <circle class="s-dot" cx="492" cy="171" r="4"/><path class="s-lead" d="M492 171 L452 150"/>
-        <text class="s-lab" x="446" y="146" text-anchor="end"><tspan class="zh">油漆</tspan><tspan class="en">Painting</tspan></text>
-        <circle class="s-dot" cx="120" cy="300" r="4"/><path class="s-lead" d="M120 300 L120 392"/>
-        <text class="s-lab" x="120" y="412" text-anchor="middle"><tspan class="zh">訂做衣櫃</tspan><tspan class="en">Custom wardrobe</tspan></text>
-        <circle class="s-dot" cx="424" cy="322" r="4"/><path class="s-lead" d="M424 322 L424 392"/>
-        <text class="s-lab" x="424" y="412" text-anchor="middle"><tspan class="zh">插座和電工</tspan><tspan class="en">Sockets and wiring</tspan></text>
+        <rect class="s-ring" x="132" y="36" width="336" height="22" rx="11"/>
+        <path class="s-lead" d="M300 58 L300 88"/>
+        <rect class="s-pill" x="200" y="88" width="200" height="28" rx="14"/><text class="s-lab" x="300" y="107" text-anchor="middle"><tspan class="zh">天花板和 LED 燈槽</tspan><tspan class="en">Ceiling and LED pelmet</tspan></text>
+        <rect class="s-ring" x="218" y="170" width="156" height="184" rx="12"/>
+        <path class="s-lead" d="M296 156 L296 170"/>
+        <rect class="s-pill" x="244" y="128" width="104" height="28" rx="14"/><text class="s-lab" x="296" y="147" text-anchor="middle"><tspan class="zh">擴建</tspan><tspan class="en">Extensions</tspan></text>
+        <rect class="s-ring" x="482" y="150" width="78" height="42" rx="12"/>
+        <path class="s-lead" d="M470 144 L482 158"/>
+        <rect class="s-pill" x="380" y="130" width="90" height="28" rx="14"/><text class="s-lab" x="425" y="149" text-anchor="middle"><tspan class="zh">油漆</tspan><tspan class="en">Painting</tspan></text>
+        <rect class="s-ring" x="28" y="110" width="184" height="246" rx="12"/>
+        <path class="s-lead" d="M120 356 L120 386"/>
+        <rect class="s-pill" x="45" y="386" width="150" height="28" rx="14"/><text class="s-lab" x="120" y="405" text-anchor="middle"><tspan class="zh">訂做衣櫃</tspan><tspan class="en">Custom wardrobe</tspan></text>
+        <rect class="s-ring" x="396" y="274" width="56" height="56" rx="12"/>
+        <path class="s-lead" d="M424 330 L424 386"/>
+        <rect class="s-pill" x="344" y="386" width="160" height="28" rx="14"/><text class="s-lab" x="424" y="405" text-anchor="middle"><tspan class="zh">插座和電工</tspan><tspan class="en">Sockets and wiring</tspan></text>
       </svg>
 </div>
     <div class="artnav" role="group" aria-label="Pictures"><button type="button" class="on" data-i="0" aria-pressed="true"><span class="zh">智能和網路</span><span class="en">Smart and WiFi</span></button><button type="button" data-i="1" aria-pressed="false"><span class="zh">裝修和家私</span><span class="en">Renovation</span></button></div>
