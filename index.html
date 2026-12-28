@@ -66,7 +66,12 @@ header .wa{min-height:40px;padding:0 16px}
 .where span.pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-weight:600;font-size:15px}
 .where i{width:9px;height:9px;border-radius:50%;background:var(--coral);display:inline-block}
 .art{background:var(--wall);border-radius:24px;padding:10px;box-shadow:0 24px 50px rgba(15,63,71,.18);border:1px solid var(--line)}
-.art svg{display:block;width:100%;height:auto}
+.art{display:grid}.art svg{display:block;width:100%;height:auto;grid-area:1/1;transition:opacity .6s}
+.art svg.slide:not(.on){opacity:0;visibility:hidden}
+.artnav{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.artnav button{min-height:40px;padding:0 18px;font-size:15px;background:var(--bg);color:var(--soft);border:2px solid var(--line)}
+.artnav button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media(prefers-reduced-motion:reduce){.art svg{transition:none}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:32px}}
 
 .s-ceil{fill:#ffffff}.s-wall{fill:var(--wall)}.s-floor{fill:#d4a06a}
@@ -211,7 +216,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       </div>
       <div class="where"><span class="pill"><i></i><span class="zh">新山 Johor Bahru</span><span class="en">Johor Bahru</span></span><span class="pill"><i></i><span class="zh">吉隆坡 Kuala Lumpur</span><span class="en">Kuala Lumpur</span></span></div>
     </div>
-    <div class="art"><svg viewBox="0 0 600 430" role="img" aria-label="A home with a ceiling WiFi access point, a CCTV camera, a smart light switch and a custom TV cabinet">
+    <div class="artbox"><div class="art" id="art"><svg class="slide on" viewBox="0 0 600 430" role="img" aria-label="A home with a ceiling WiFi access point, a CCTV camera, a smart light switch and a custom TV cabinet">
         <rect class="s-wall" x="0" y="0" width="600" height="430" rx="14"/>
         <rect class="s-ceil" x="0" y="0" width="600" height="58" rx="14"/>
         <rect class="s-ceil" x="0" y="30" width="600" height="28"/>
@@ -266,7 +271,54 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
         <circle class="s-dot" cx="501" cy="342" r="4"/><path class="s-lead" d="M501 342 L501 392"/>
         <text class="s-lab" x="440" y="412"><tspan class="zh">手機控制</tspan><tspan class="en">Phone control</tspan></text>
       </svg>
+      <svg class="slide" viewBox="0 0 600 430" role="img" aria-label="A renovated room with a gypsum ceiling and LED pelmet, a custom wardrobe, wallpaper, fresh paint and a new wall socket">
+        <defs><pattern id="wp" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 3l8 8-8 8-8-8z" fill="none" stroke="var(--teal2)" stroke-opacity=".28" stroke-width="2"/></pattern></defs>
+        <rect class="s-wall" x="0" y="0" width="600" height="430" rx="14"/>
+        <!-- gypsum ceiling with recessed centre and LED pelmet -->
+        <rect class="s-ceil" x="0" y="0" width="600" height="72" rx="14"/>
+        <rect x="140" y="0" width="320" height="44" fill="#f1ece4"/>
+        <rect x="140" y="44" width="320" height="6" rx="3" fill="#ffd86b"/>
+        <rect x="140" y="50" width="320" height="16" fill="#ffe9c4" opacity=".7"/>
+        <path d="M0 72H600" stroke="var(--line)" stroke-width="3"/>
+        <ellipse class="s-glow" cx="72" cy="84" rx="34" ry="12"/><ellipse class="s-glow" cx="528" cy="84" rx="34" ry="12"/>
+        <rect class="s-light" x="61" y="70" width="22" height="5" rx="2"/><rect class="s-light" x="517" y="70" width="22" height="5" rx="2"/>
+        <!-- custom wardrobe -->
+        <rect class="s-oak" x="36" y="118" width="168" height="230" rx="6"/>
+        <path d="M120 124V342M42 150H198" stroke="#000" stroke-opacity=".18" stroke-width="3"/>
+        <rect class="s-dark" x="108" y="236" width="4" height="26" rx="2"/><rect class="s-dark" x="128" y="236" width="4" height="26" rx="2"/>
+        <!-- wallpaper panel -->
+        <rect x="226" y="118" width="140" height="230" fill="#ffffff"/>
+        <rect x="226" y="118" width="140" height="230" fill="url(#wp)"/>
+        <path d="M226 118V348M366 118V348" stroke="var(--line)" stroke-width="3"/>
+        <!-- painted wall and roller -->
+        <path d="M386 118H600V348H386Z" fill="var(--tealbg)"/>
+        <path d="M386 118H520c-6 30 8 52 0 80s6 50 0 80 4 46 0 70H386Z" fill="#bfe0dc"/>
+        <rect x="492" y="160" width="58" height="22" rx="8" fill="var(--coral)"/>
+        <path d="M521 182V200H500V346" stroke="#173036" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M530 338h56l-8 10h-40z" fill="#173036"/><path d="M536 338h44" stroke="#bfe0dc" stroke-width="4"/>
+        <!-- wall socket -->
+        <rect class="s-sw" x="404" y="282" width="40" height="40" rx="6"/>
+        <rect class="s-swb" x="410" y="288" width="28" height="28" rx="4"/>
+        <rect class="s-dark" x="422" y="292" width="4" height="8" rx="1"/><rect class="s-dark" x="414" y="306" width="8" height="4" rx="1"/><rect class="s-dark" x="426" y="306" width="8" height="4" rx="1"/>
+        <!-- floor -->
+        <rect class="s-floor" x="0" y="348" width="600" height="82"/>
+        <path class="s-plank" d="M0 376H600M0 404H600M90 348V376M250 348V376M420 348V376M170 376V404M340 376V404M510 376V404M60 404V430M230 404V430M400 404V430M560 404V430"/>
+        <rect x="0" y="416" width="600" height="14" class="s-floor"/>
+        <!-- labels -->
+        <circle class="s-dot" cx="300" cy="47" r="4"/><path class="s-lead" d="M300 47 L300 84"/>
+        <text class="s-lab" x="300" y="104" text-anchor="middle"><tspan class="zh">天花板和 LED 燈槽</tspan><tspan class="en">Ceiling and LED pelmet</tspan></text>
+        <rect x="244" y="150" width="104" height="30" rx="8" fill="#ffffff"/>
+        <text class="s-lab" x="296" y="170" text-anchor="middle"><tspan class="zh">牆紙</tspan><tspan class="en">Wallpaper</tspan></text>
+        <circle class="s-dot" cx="492" cy="171" r="4"/><path class="s-lead" d="M492 171 L452 150"/>
+        <text class="s-lab" x="446" y="146" text-anchor="end"><tspan class="zh">油漆</tspan><tspan class="en">Painting</tspan></text>
+        <circle class="s-dot" cx="120" cy="300" r="4"/><path class="s-lead" d="M120 300 L120 392"/>
+        <text class="s-lab" x="120" y="412" text-anchor="middle"><tspan class="zh">訂做衣櫃</tspan><tspan class="en">Custom wardrobe</tspan></text>
+        <circle class="s-dot" cx="424" cy="322" r="4"/><path class="s-lead" d="M424 322 L424 392"/>
+        <text class="s-lab" x="424" y="412" text-anchor="middle"><tspan class="zh">插座和電工</tspan><tspan class="en">Sockets and wiring</tspan></text>
+      </svg>
 </div>
+    <div class="artnav" role="group" aria-label="Pictures"><button type="button" class="on" data-i="0" aria-pressed="true"><span class="zh">智能和網路</span><span class="en">Smart and WiFi</span></button><button type="button" data-i="1" aria-pressed="false"><span class="zh">裝修和家私</span><span class="en">Renovation</span></button></div>
+    </div>
   </div>
 </div>
 
@@ -437,6 +489,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   set(start);
   btn.addEventListener('click', () => set(root.lang === 'en' ? 'zh-Hant' : 'en'));
   document.getElementById('yr').textContent = new Date().getFullYear();
+  {
+    const slides = document.querySelectorAll('#art .slide');
+    const tabs = document.querySelectorAll('.artnav button');
+    let cur = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, hover = false;
+    const go = i => { cur = i; slides.forEach((s, k) => s.classList.toggle('on', k === i)); tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); }); };
+    tabs.forEach(b => b.addEventListener('click', () => { auto = false; go(+b.dataset.i); }));
+    const box = document.querySelector('.artbox');
+    box.addEventListener('mouseenter', () => hover = true); box.addEventListener('mouseleave', () => hover = false);
+    setInterval(() => { if (auto && !hover && !document.hidden) go((cur + 1) % slides.length); }, 6000);
+  }
   const SB = 'https://ekkiulewlkkekhxhokwr.supabase.co/rest/v1/enquiries';
   const KEY = 'sb_publishable_YsgFp4nJsKCJHlWWRQ38eg_mcV7go2e';
   const form = document.getElementById('enqForm');
