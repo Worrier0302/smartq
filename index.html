@@ -444,7 +444,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
     'zh-Hant': {need: '請填名字和 WhatsApp 或電話。', ok: '收到了，謝謝！我們會盡快用 WhatsApp 或電話聯絡你。', err: '送不出去，請再試一次，或直接按 WhatsApp 聯絡我們。'},
     'en': {need: 'Please fill in your name and WhatsApp or phone number.', ok: 'Thank you, we have it. We will contact you on WhatsApp or by phone soon.', err: 'That did not go through. Please try again, or message us on WhatsApp.'}
   };
-  const show = (k, cls) => { box.textContent = T[root.lang][k]; box.className = 'msg ' + cls; };
+  let last = null;
+  const show = (k, cls) => { last = [k, cls]; box.textContent = T[root.lang][k]; box.className = 'msg ' + cls; };
+  const hide = () => { last = null; box.textContent = ''; box.className = 'msg'; };
+  btn.addEventListener('click', () => { if (last) show(last[0], last[1]); });
+  form.addEventListener('input', () => { if (last) hide(); });
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const v = id => document.getElementById(id).value.trim();
