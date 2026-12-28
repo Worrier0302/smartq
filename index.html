@@ -139,6 +139,15 @@ section{padding:76px 0}
 .list li{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border-radius:16px;padding:16px 20px}
 .list li b{flex:none;width:28px;height:28px;border-radius:8px;background:var(--coral);color:#fff;display:grid;place-items:center;font:900 15px "Archivo",sans-serif}
 @media(max-width:860px){.prep .wrap{grid-template-columns:minmax(0,1fr)}}
+.dark{background:#111;color:#fff}
+.dark section,.dark .prep{background:transparent}
+.dark .prep{border-top:1px solid #2b2b2b}
+.dark h2,.dark h3{color:#fff}
+.dark .steps p,.dark .intro{color:#b8b8b8}
+.dark .steps li::before{color:#111}
+.dark .steps li::after{background:repeating-linear-gradient(90deg,#5a5a5a 0 10px,transparent 10px 16px);opacity:1}
+.dark .list li{background:#1d1d1d;color:#f2f2f2}
+.dark .list li b{color:#111}
 
 .route{margin-top:40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px}
 .city b{display:block;font:900 clamp(30px,5vw,50px)/1 "Archivo",sans-serif;color:var(--teal)}
@@ -373,7 +382,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   </div>
 </section>
 
-<div class="screen">
+<div class="screen dark">
 <section id="how">
   <div class="wrap">
     <h2><span class="zh">從第一個訊息到完工</span><span class="en">From first message to handover</span></h2>
