@@ -66,12 +66,15 @@ header .wa{min-height:40px;padding:0 16px}
 .where span.pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-weight:600;font-size:15px}
 .where i{width:9px;height:9px;border-radius:50%;background:var(--coral);display:inline-block}
 .art{background:var(--wall);border-radius:24px;padding:10px;box-shadow:0 24px 50px rgba(15,63,71,.18);border:1px solid var(--line)}
-.art{display:grid}.art svg{display:block;width:100%;height:auto;grid-area:1/1;transition:opacity .6s}
-.art svg.slide:not(.on){opacity:0;visibility:hidden}
+.pan{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.pan::-webkit-scrollbar{display:none}
+.strip{display:grid;grid-template-columns:1fr 1fr;width:200%}
+.strip svg{grid-area:1/1/2/3;display:block;width:100%;height:auto}
+.strip .snap{grid-row:1;scroll-snap-align:start}.strip .snap+.snap{grid-column:2}
 .artnav{display:flex;justify-content:center;gap:10px;margin-top:16px}
 .artnav button{min-height:40px;padding:0 18px;font-size:15px;background:var(--bg);color:var(--soft);border:2px solid var(--line)}
 .artnav button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-@media(prefers-reduced-motion:reduce){.art svg{transition:none}}
+
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:32px}}
 
 .s-ceil{fill:#ffffff}.s-wall{fill:var(--wall)}.s-floor{fill:#d4a06a}
@@ -216,11 +219,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       </div>
       <div class="where"><span class="pill"><i></i><span class="zh">新山 Johor Bahru</span><span class="en">Johor Bahru</span></span><span class="pill"><i></i><span class="zh">吉隆坡 Kuala Lumpur</span><span class="en">Kuala Lumpur</span></span></div>
     </div>
-    <div class="artbox"><div class="art" id="art"><svg class="slide on" viewBox="0 0 600 430" role="img" aria-label="A home with a ceiling WiFi access point, a CCTV camera, a smart light switch and a custom TV cabinet">
-        <rect class="s-wall" x="0" y="0" width="600" height="430" rx="14"/>
-        <rect class="s-ceil" x="0" y="0" width="600" height="58" rx="14"/>
-        <rect class="s-ceil" x="0" y="30" width="600" height="28"/>
-        <path d="M0 58H600" stroke="var(--line)" stroke-width="3"/>
+    <div class="artbox"><div class="art" id="art"><div class="pan" id="pan"><div class="strip"><svg viewBox="0 0 1200 430" role="img" aria-label="One home: on the left a ceiling WiFi access point, CCTV, a smart switch, phone control and a custom TV cabinet; on the right a gypsum ceiling with LED pelmet, an extension wall, painting, a custom wardrobe and a new socket">
+        <rect class="s-wall" x="0" y="0" width="1200" height="430"/>
+        <rect class="s-ceil" x="0" y="0" width="600" height="58"/>
+        <rect class="s-ceil" x="600" y="0" width="600" height="72"/>
+        <path d="M0 58H600V72H1200" stroke="var(--line)" stroke-width="3" fill="none"/>
+        <!-- floor -->
+        <rect class="s-floor" x="0" y="348" width="1200" height="82"/>
+        <path class="s-plank" d="M0 376H1200M0 404H1200M90 348V376M250 348V376M420 348V376M600 348V376M690 348V376M850 348V376M1020 348V376M170 376V404M340 376V404M510 376V404M770 376V404M940 376V404M1110 376V404M60 404V430M230 404V430M400 404V430M560 404V430M660 404V430M830 404V430M1000 404V430M1160 404V430"/>
+        <g>
         <!-- WiFi waves -->
         <g class="s-wave"><path d="M260 84a50 50 0 0 0 80 0"/><path d="M235 96a80 80 0 0 0 130 0"/><path d="M212 108a110 110 0 0 0 176 0"/></g>
         <!-- AP on ceiling -->
@@ -255,10 +262,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
         <rect class="s-tile" x="481" y="248" width="18" height="18" rx="4"/><rect class="s-tile2" x="503" y="248" width="18" height="18" rx="4"/>
         <rect class="s-tile2" x="481" y="270" width="18" height="18" rx="4"/><rect class="s-tile" x="503" y="270" width="18" height="18" rx="4"/>
         <rect class="s-tile2" x="481" y="292" width="40" height="30" rx="4"/>
-        <!-- floor -->
-        <rect class="s-floor" x="0" y="348" width="600" height="82"/>
-        <path class="s-plank" d="M0 376H600M0 404H600M90 348V376M250 348V376M420 348V376M170 376V404M340 376V404M510 376V404M60 404V430M230 404V430M400 404V430M560 404V430"/>
-        <rect x="0" y="416" width="600" height="14" class="s-floor"/>
         <!-- labels -->
         <circle class="s-dot" cx="300" cy="64" r="4"/><path class="s-lead" d="M300 64 L372 24"/>
         <text class="s-lab" x="378" y="29"><tspan class="zh">WiFi 覆蓋全屋</tspan><tspan class="en">WiFi in every room</tspan></text>
@@ -270,15 +273,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
         <text class="s-lab" x="130" y="412"><tspan class="zh">訂做電視櫃</tspan><tspan class="en">Custom TV cabinet</tspan></text>
         <circle class="s-dot" cx="501" cy="342" r="4"/><path class="s-lead" d="M501 342 L501 392"/>
         <text class="s-lab" x="440" y="412"><tspan class="zh">手機控制</tspan><tspan class="en">Phone control</tspan></text>
-      </svg>
-      <svg class="slide" viewBox="0 0 600 430" role="img" aria-label="A renovated room with a gypsum ceiling and LED pelmet, a custom wardrobe, an extension wall going up, fresh paint and a new wall socket">
-        <rect class="s-wall" x="0" y="0" width="600" height="430" rx="14"/>
+              </g>
+        <g transform="translate(600 0)">
         <!-- gypsum ceiling with recessed centre and LED pelmet -->
-        <rect class="s-ceil" x="0" y="0" width="600" height="72" rx="14"/>
         <rect x="140" y="0" width="320" height="44" fill="#f1ece4"/>
         <rect x="140" y="44" width="320" height="6" rx="3" fill="#ffd86b"/>
         <rect x="140" y="50" width="320" height="16" fill="#ffe9c4" opacity=".7"/>
-        <path d="M0 72H600" stroke="var(--line)" stroke-width="3"/>
         <ellipse class="s-glow" cx="72" cy="84" rx="34" ry="12"/><ellipse class="s-glow" cx="528" cy="84" rx="34" ry="12"/>
         <rect class="s-light" x="61" y="70" width="22" height="5" rx="2"/><rect class="s-light" x="517" y="70" width="22" height="5" rx="2"/>
         <!-- custom wardrobe -->
@@ -297,10 +297,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
         <rect class="s-sw" x="404" y="282" width="40" height="40" rx="6"/>
         <rect class="s-swb" x="410" y="288" width="28" height="28" rx="4"/>
         <rect class="s-dark" x="422" y="292" width="4" height="8" rx="1"/><rect class="s-dark" x="414" y="306" width="8" height="4" rx="1"/><rect class="s-dark" x="426" y="306" width="8" height="4" rx="1"/>
-        <!-- floor -->
-        <rect class="s-floor" x="0" y="348" width="600" height="82"/>
-        <path class="s-plank" d="M0 376H600M0 404H600M90 348V376M250 348V376M420 348V376M170 376V404M340 376V404M510 376V404M60 404V430M230 404V430M400 404V430M560 404V430"/>
-        <rect x="0" y="416" width="600" height="14" class="s-floor"/>
         <!-- labels -->
         <circle class="s-dot" cx="300" cy="47" r="4"/><path class="s-lead" d="M300 47 L300 84"/>
         <text class="s-lab" x="300" y="104" text-anchor="middle"><tspan class="zh">天花板和 LED 燈槽</tspan><tspan class="en">Ceiling and LED pelmet</tspan></text>
@@ -311,7 +307,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
         <text class="s-lab" x="120" y="412" text-anchor="middle"><tspan class="zh">訂做衣櫃</tspan><tspan class="en">Custom wardrobe</tspan></text>
         <circle class="s-dot" cx="424" cy="322" r="4"/><path class="s-lead" d="M424 322 L424 392"/>
         <text class="s-lab" x="424" y="412" text-anchor="middle"><tspan class="zh">插座和電工</tspan><tspan class="en">Sockets and wiring</tspan></text>
-      </svg>
+              </g>
+      </svg><i class="snap"></i><i class="snap"></i></div></div>
+
 </div>
     <div class="artnav" role="group" aria-label="Pictures"><button type="button" class="on" data-i="0" aria-pressed="true"><span class="zh">智能和網路</span><span class="en">Smart and WiFi</span></button><button type="button" data-i="1" aria-pressed="false"><span class="zh">裝修和家私</span><span class="en">Renovation</span></button></div>
     </div>
@@ -487,15 +485,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   btn.addEventListener('click', () => set(root.lang === 'en' ? 'zh-Hant' : 'en'));
   document.getElementById('yr').textContent = new Date().getFullYear();
   {
-    const slides = document.querySelectorAll('#art .slide');
+    const pan = document.getElementById('pan');
     const tabs = document.querySelectorAll('.artnav button');
-    let cur = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, hover = false;
-    const go = i => { cur = i; slides.forEach((s, k) => s.classList.toggle('on', k === i)); tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); }); };
-    let wait = 0;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, wait = 0, hover = false;
+    const mark = i => { cur = i; tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); }); };
+    const go = i => { pan.scrollTo({left: i * pan.clientWidth, behavior: calm ? 'auto' : 'smooth'}); mark(i); };
     tabs.forEach(b => b.addEventListener('click', () => { wait = 2; go(+b.dataset.i); }));
+    pan.addEventListener('scroll', () => { const i = Math.round(pan.scrollLeft / pan.clientWidth); if (i !== cur) mark(i); }, {passive: true});
+    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => pan.addEventListener(ev, () => { wait = 2; }, {passive: true}));
     const box = document.querySelector('.artbox');
     box.addEventListener('mouseenter', () => hover = true); box.addEventListener('mouseleave', () => hover = false);
-    setInterval(() => { if (wait > 0) { wait--; return; } if (auto && !hover && !document.hidden) go((cur + 1) % slides.length); }, 5000);
+    addEventListener('resize', () => { pan.scrollLeft = cur * pan.clientWidth; });
+    if (!calm) setInterval(() => { if (wait > 0) { wait--; return; } if (!hover && !document.hidden) go((cur + 1) % 2); }, 5000);
   }
   const SB = 'https://ekkiulewlkkekhxhokwr.supabase.co/rest/v1/enquiries';
   const KEY = 'sb_publishable_YsgFp4nJsKCJHlWWRQ38eg_mcV7go2e';
