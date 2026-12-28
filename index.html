@@ -62,7 +62,7 @@ nav a:hover{color:var(--ink)}
 header .wa{min-height:40px;padding:0 16px}
 @media(max-width:860px){nav{display:none}#lang{margin-left:auto}header .wa{display:none}}
 
-.hero{background:linear-gradient(180deg,var(--tealbg),var(--bg));position:relative}
+.hero{background:var(--bg);position:relative}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center;padding-top:52px;padding-bottom:64px}
 .hero p.lead{font-size:18px;margin:20px 0 28px;max-width:34em;color:var(--soft)}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px}
@@ -121,7 +121,7 @@ section{padding:76px 0}
 .card.big .grp{border-top:1px solid var(--line);padding-top:16px;margin-bottom:16px}
 .card.big .tags{margin-bottom:4px}
 .card.big .note{margin:6px 0 22px;padding:14px 18px}
-.card.wood{background:var(--oakbg);border-color:transparent}
+.card.wood{background:var(--bg)}
 .card.wood .ico{background:#ececec}.card.wood .ico svg{stroke:var(--ink)}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.card.big{padding:24px}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:42px;counter-reset:s;list-style:none;padding:0}
@@ -148,6 +148,14 @@ section{padding:76px 0}
 .dark .steps li::after{background:repeating-linear-gradient(90deg,#5a5a5a 0 10px,transparent 10px 16px);opacity:1}
 .dark .list li{background:#1d1d1d;color:#f2f2f2}
 .dark .list li b{color:#111}
+#services{background:#f2f2f2}
+.dark .who{color:#fff}
+.dark .enq p,.dark .contact p{color:#b8b8b8}
+.dark .form{border-color:#fff}
+.dark .contact{border-top-color:#2b2b2b}
+.dark .box{background:#1d1d1d;border-color:#2b2b2b}
+.dark .box small{color:#b8b8b8}
+.dark .box .num{color:#fff}
 
 .route{margin-top:40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px}
 .city b{display:block;font:900 clamp(30px,5vw,50px)/1 "Archivo",sans-serif;color:var(--teal)}
@@ -175,7 +183,7 @@ section{padding:76px 0}
 .checks label{flex-direction:row;align-items:center;gap:8px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
 .checks input{width:18px;height:18px;min-height:0;accent-color:var(--coral)}
 .req{color:var(--coral)}
-.form button[type=submit]{background:var(--coral);color:#fff;font-size:17px;min-height:54px}
+.form button[type=submit]{background:var(--coral);color:#111;font-size:17px;min-height:54px}
 .form button[disabled]{opacity:.6;cursor:wait}
 .msg{grid-column:1/-1;border-radius:14px;padding:14px 18px;font-weight:600;display:none}
 .msg.ok{display:block;background:#e7f6ec;color:#17643a}
@@ -426,7 +434,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   </div>
 </section>
 
-<div class="screen">
+<div class="screen dark">
 <section id="enquire" class="enq">
   <div class="wrap">
     <div>
