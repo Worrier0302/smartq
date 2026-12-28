@@ -29,8 +29,9 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans TC","Archivo",system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:64px;scroll-snap-type:y mandatory}
-.hero,main>section{scroll-snap-align:start;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center}
-.hero>.wrap,main>section>.wrap{width:100%}
+.hero,main>section,main>.screen{scroll-snap-align:start;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center}
+.hero>.wrap,main>section>.wrap,.screen>section,.screen>section>.wrap{width:100%}
+.screen>section{padding:40px 0;flex:1;display:flex;flex-direction:column;justify-content:center}
 footer{scroll-snap-align:end}
 html[lang=en] .zh,html[lang=zh-Hant] .en{display:none}
 a{color:inherit}
@@ -372,6 +373,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   </div>
 </section>
 
+<div class="screen">
 <section id="how">
   <div class="wrap">
     <h2><span class="zh">從第一個訊息到完工</span><span class="en">From first message to handover</span></h2>
@@ -397,6 +399,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
     </ul>
   </div>
 </section>
+</div>
 
 <section id="areas">
   <div class="wrap">
@@ -414,6 +417,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   </div>
 </section>
 
+<div class="screen">
 <section id="enquire" class="enq">
   <div class="wrap">
     <div>
@@ -457,6 +461,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
     </div>
   </div>
 </section>
+</div>
+
 </main>
 
 <footer>
